@@ -5,8 +5,8 @@
 
 | | |
 |---|---|
-| **Autor/a** | _Nombre y apellidos_ |
-| **Web publicada** | _https://tuusuario.github.io/taller-conectado-tunombre/_ |
+| **Autor/a** | Borja Fernández de Quincoces |
+| **Web publicada** | https://borja83.github.io/taller-conectado-Borja/ |
 | **Mis tecnologías (Sprint 4)** | _..._ |
 
 ## La nube en mi vida (Sprint 0)
