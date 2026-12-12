@@ -124,7 +124,6 @@
                 nombre: cols[2] || '',
                 tipo: cols[3] || '',
                 anio: cols[4] || '',
-                nivel: cols[6] || '',
                 area: cols[7] || ''
               };
             })
@@ -146,16 +145,11 @@
                   <h3 class="font-bold text-slate-900 text-base leading-snug">
                     ${m.nombre}
                   </h3>
-                  <p class="text-xs text-slate-500 mt-1">
-                    Proceso: ${m.tipo} · Año: ${m.anio}
-                  </p>
                 </div>
 
-                <div class="pt-3 border-t border-slate-100 flex items-center justify-end text-xs">
-                  <span class="bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded font-medium">
-                    Nivel dig.: ${m.nivel}
-                  </span>
-                </div>
+                <p class="pt-3 border-t border-slate-100 text-xs text-slate-500">
+                  Proceso: ${m.tipo} · Año: ${m.anio}
+                </p>
               </article>
             `
             )
