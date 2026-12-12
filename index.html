@@ -120,13 +120,15 @@
             .map((linea) => {
               const sep = linea.includes('\t') ? '\t' : ',';
               const cols = linea.split(sep).map((c) => c.trim());
+              const codigo = cols[1] || '';
               return {
                 id: cols[0] || '',
-                codigo: cols[1] || '',
+                codigo,
                 nombre: cols[2] || '',
                 tipo: cols[3] || '',
                 anio: cols[4] || '',
-                area: cols[7] || ''
+                area: cols[7] || '',
+                imgSrc: `img/${codigo.toLowerCase()}.jpeg`
               };
             })
             .filter((m) => m.codigo && m.nombre && m.codigo.toLowerCase() !== 'codigo');
@@ -134,7 +136,7 @@
           grid.innerHTML = maquinas
             .map(
               (m) => `
-              <article class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col justify-between gap-4">
+              <article class="group relative overflow-hidden bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col justify-between gap-4 transition-colors hover:border-amber-400">
                 <div>
                   <div class="flex items-center justify-between gap-2 mb-2">
                     <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-slate-900 text-amber-400">
@@ -152,6 +154,24 @@
                 <p class="pt-3 border-t border-slate-100 text-xs text-slate-500">
                   Proceso: ${m.tipo} · Año: ${m.anio}
                 </p>
+
+                <!-- Capa de imagen + nombre al pasar el ratón -->
+                <div class="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300 bg-slate-950">
+                  <img
+                    src="${m.imgSrc}"
+                    alt="${m.codigo} - ${m.nombre}"
+                    class="w-full h-full object-cover opacity-85 transition-transform duration-500 group-hover:scale-105"
+                    onerror="this.style.display='none'"
+                  >
+                  <div class="absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-slate-950 via-slate-950/85 to-transparent">
+                    <span class="block text-[11px] font-semibold uppercase tracking-wider text-amber-400">
+                      ${m.codigo}
+                    </span>
+                    <p class="text-sm font-bold text-white leading-snug">
+                      ${m.nombre}
+                    </p>
+                  </div>
+                </div>
               </article>
             `
             )
