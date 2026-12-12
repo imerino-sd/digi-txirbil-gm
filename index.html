@@ -77,12 +77,100 @@
     </section>
 
     <!-- SECCIÓN NUESTRAS MÁQUINAS (Siguiente paso con datos/maquinas.csv) -->
-    <section id="maquinas" class="pt-4 border-t border-slate-200">
-      <h2 class="text-2xl font-bold text-slate-900">Nuestras máquinas</h2>
-      <p class="text-sm text-slate-600 mt-1">
-        Sección preparada para mostrar una tarjeta por máquina a partir de <code>datos/maquinas.csv</code>.
-      </p>
+    <!-- SECCIÓN NUESTRAS MÁQUINAS -->
+    <section id="maquinas" class="pt-4 border-t border-slate-200 space-y-6">
+      <div>
+        <p class="uppercase tracking-widest text-xs font-semibold text-amber-600">
+          Parque de maquinaria
+        </p>
+        <h2 class="text-2xl font-bold text-slate-900 mt-1">Nuestras máquinas</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Equipamiento de mecanizado y acabados de TXIRBIL cargado desde <code>datos/maquinas.csv</code>.
+        </p>
+      </div>
+
+      <div id="grid-maquinas" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <p class="text-sm text-slate-500 col-span-full">Cargando máquinas...</p>
+      </div>
     </section>
+
+    <script>
+      (function () {
+        const csvFallback = `1\tTC-01\tTorno CNC 2 ejes\tTorneado\t2012\t45\t2\tTorneado
+2\tTC-02\tTorno CNC con herramienta motorizada\tTorneado\t2019\t55\t3\tTorneado
+3\tTC-03\tTorno CNC de cabezal móvil\tTorneado\t2021\t60\t3\tTorneado
+4\tCM-01\tCentro de mecanizado vertical 3 ejes\tFresado\t2015\t50\t2\tFresado
+5\tCM-02\tCentro de mecanizado vertical 3 ejes\tFresado\t2020\t55\t3\tFresado
+6\tCM-03\tCentro de mecanizado 5 ejes\tFresado\t2009\t85\t3\tFresado
+7\tRE-01\tRectificadora cilíndrica CNC\tRectificado\t2014\t60\t2\tAcabados
+8\tFC-01\tFresadora convencional\tFresado\t1998\t35\t1\tFresado`;
+
+        function renderMaquinas(texto) {
+          const grid = document.getElementById('grid-maquinas');
+          if (!grid) return;
+
+          const lineas = texto
+            .trim()
+            .split(/\r?\n/)
+            .map((l) => l.trim())
+            .filter(Boolean);
+
+          const maquinas = lineas
+            .map((linea) => {
+              const sep = linea.includes('\t') ? '\t' : ',';
+              const cols = linea.split(sep).map((c) => c.trim());
+              return {
+                id: cols[0] || '',
+                codigo: cols[1] || '',
+                nombre: cols[2] || '',
+                tipo: cols[3] || '',
+                anio: cols[4] || '',
+                tarifa: cols[5] || '',
+                nivel: cols[6] || '',
+                area: cols[7] || ''
+              };
+            })
+            .filter((m) => m.codigo && m.nombre && m.codigo.toLowerCase() !== 'codigo');
+
+          grid.innerHTML = maquinas
+            .map(
+              (m) => `
+              <article class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-slate-900 text-amber-400">
+                      ${m.codigo}
+                    </span>
+                    <span class="text-xs font-medium text-slate-500">
+                      ${m.area || m.tipo}
+                    </span>
+                  </div>
+                  <h3 class="font-bold text-slate-900 text-base leading-snug">
+                    ${m.nombre}
+                  </h3>
+                  <p class="text-xs text-slate-500 mt-1">
+                    Proceso: ${m.tipo} · Año: ${m.anio}
+                  </p>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                  <span class="font-semibold text-slate-800">${m.tarifa} €/h</span>
+                  <span class="bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded font-medium">
+                    Nivel dig.: ${m.nivel}
+                  </span>
+                </div>
+              </article>
+            `
+            )
+            .join('');
+        }
+
+        fetch('datos/maquinas.csv')
+          .then((res) => (res.ok ? res.text() : Promise.reject(new Error('No OK'))))
+          .then(renderMaquinas)
+          .catch(() => renderMaquinas(csvFallback));
+      })();
+    </script>
   </main>
 
   <footer class="bg-slate-900 text-slate-400 text-xs text-center py-6">
