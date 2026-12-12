@@ -36,9 +36,165 @@
     </div>
   </header>
 
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-12">
-    <h1 class="text-3xl font-bold text-slate-900">Nube</h1>
-  </main>
+ <main class="max-w-6xl mx-auto px-4 py-8 space-y-10">
+  <!-- QUÉ ES LA NUBE + ESQUEMA -->
+  <section class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-5">
+    <div>
+      <p class="uppercase tracking-widest text-xs font-semibold text-amber-600">
+        La nube en TXIRBIL
+      </p>
+      <h1 class="text-2xl md:text-3xl font-bold text-slate-900 mt-1">
+        ¿Qué es la nube y cómo la entendemos en el taller?
+      </h1>
+      <p class="text-slate-700 mt-3 leading-relaxed">
+        <!-- Escribe aquí tu explicación con tus propias palabras -->
+        En TXIRBIL entendemos la nube como la posibilidad de utilizar servidores, almacenamiento y aplicaciones a través de internet en lugar de depender únicamente de tenerlo todo instalado o guardado en un único ordenador del taller. Así podemos trabajar, guardar versiones y consultar información desde distintos equipos con conexión.
+      </p>
+    </div>
+
+    <div class="bg-slate-900 text-slate-100 rounded-xl p-5 border border-slate-800">
+      <p class="text-xs uppercase tracking-wider text-amber-400 font-semibold mb-3">
+        Esquema · Flujo en la nube
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center text-center text-sm">
+        <div class="bg-slate-800/90 border border-slate-700 rounded-lg p-4">
+          <p class="font-bold text-white">Equipos de trabajo</p>
+          <p class="text-xs text-slate-300 mt-1">PC, portátil o móvil con navegador</p>
+        </div>
+        <div class="bg-amber-500/10 border border-amber-400/50 rounded-lg p-4">
+          <p class="font-bold text-amber-300">Conexión a internet · Nube</p>
+          <p class="text-xs text-slate-200 mt-1">Código, web, formularios y hojas</p>
+        </div>
+        <div class="bg-slate-800/90 border border-slate-700 rounded-lg p-4">
+          <p class="font-bold text-white">Infraestructura remota</p>
+          <p class="text-xs text-slate-300 mt-1">Servidores, almacenamiento y respaldos</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IAAS, PAAS Y SAAS -->
+  <section class="space-y-4">
+    <h2 class="text-xl font-bold text-slate-900">Modelos IaaS, PaaS y SaaS en el taller</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <article class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-2">
+        <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded bg-slate-900 text-amber-400">IaaS</span>
+        <h3 class="font-bold text-slate-900">Infrastructure as a Service</h3>
+        <p class="text-sm text-slate-600">
+          Alquiler de servidores virtuales, red o almacenamiento donde tú gestionas el sistema y lo que instalas.
+        </p>
+        <p class="text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-lg p-3">
+          <strong>Ejemplo en el taller:</strong> un servidor virtual o espacio de almacenamiento en la nube para guardar copias de seguridad de programas CNC y archivos de piezas.
+        </p>
+      </article>
+
+      <article class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-2">
+        <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded bg-slate-900 text-amber-400">PaaS</span>
+        <h3 class="font-bold text-slate-900">Platform as a Service</h3>
+        <p class="text-sm text-slate-600">
+          Entorno o plataforma ya preparada para desarrollar, ejecutar y publicar aplicaciones sin administrar el servidor base.
+        </p>
+        <p class="text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-lg p-3">
+          <strong>Ejemplo en el taller:</strong> una plataforma en la nube para desplegar una app web interna de control de órdenes de trabajo o mantenimiento.
+        </p>
+      </article>
+
+      <article class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-2">
+        <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded bg-slate-900 text-amber-400">SaaS</span>
+        <h3 class="font-bold text-slate-900">Software as a Service</h3>
+        <p class="text-sm text-slate-600">
+          Software listo para usar directamente en el navegador, sin tener que instalarlo ni mantenerlo.
+        </p>
+        <p class="text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-lg p-3">
+          <strong>Ejemplo en el taller:</strong> usar una hoja de cálculo online o un formulario web para registrar piezas fabricadas o incidencias de máquina.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- TABLA DE SERVICIOS -->
+  <section class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-4">
+    <h2 class="text-xl font-bold text-slate-900">Servicios utilizados en el proyecto</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse text-sm">
+        <thead>
+          <tr class="border-b border-slate-200 bg-slate-50 text-slate-800">
+            <th class="py-2.5 px-3 font-semibold">Servicio</th>
+            <th class="py-2.5 px-3 font-semibold">Para qué lo usamos</th>
+            <th class="py-2.5 px-3 font-semibold">Modelo</th>
+            <th class="py-2.5 px-3 font-semibold">Coste</th>
+            <th class="py-2.5 px-3 font-semibold">Si deja de funcionar</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 text-slate-700">
+          <tr>
+            <td class="py-2.5 px-3 font-semibold text-slate-900">GitHub</td>
+            <td class="py-2.5 px-3">Alojar el repositorio, controlar versiones y subir cambios.</td>
+            <td class="py-2.5 px-3">SaaS</td>
+            <td class="py-2.5 px-3">Gratis (con planes de pago)</td>
+            <td class="py-2.5 px-3">No se pueden sincronizar cambios ni consultar el historial remoto.</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold text-slate-900">GitHub Pages</td>
+            <td class="py-2.5 px-3">Publicar la web del proyecto en internet.</td>
+            <td class="py-2.5 px-3">PaaS</td>
+            <td class="py-2.5 px-3">Gratis</td>
+            <td class="py-2.5 px-3">La web pública deja de mostrarse en su URL hasta que se restablezca.</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold text-slate-900">Codespaces</td>
+            <td class="py-2.5 px-3">Editar código y ejecutar comandos desde el navegador.</td>
+            <td class="py-2.5 px-3">PaaS</td>
+            <td class="py-2.5 px-3">Gratis con límite / De pago</td>
+            <td class="py-2.5 px-3">No se puede abrir ese entorno en la nube; habría que trabajar en local.</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold text-slate-900">Copilot</td>
+            <td class="py-2.5 px-3">Apoyo para redactar, revisar y resolver dudas de código.</td>
+            <td class="py-2.5 px-3">SaaS</td>
+            <td class="py-2.5 px-3">Gratis limitado / De pago</td>
+            <td class="py-2.5 px-3">Se pierde la asistencia automática, pero el proyecto sigue adelante a mano.</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold text-slate-900">Google Forms</td>
+            <td class="py-2.5 px-3">Recoger información estructurada mediante formularios.</td>
+            <td class="py-2.5 px-3">SaaS</td>
+            <td class="py-2.5 px-3">Gratis (con opciones de pago)</td>
+            <td class="py-2.5 px-3">No se pueden enviar nuevas respuestas mientras dure el fallo.</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold text-slate-900">Google Sheets</td>
+            <td class="py-2.5 px-3">Gestionar y consultar tablas de datos en la nube.</td>
+            <td class="py-2.5 px-3">SaaS</td>
+            <td class="py-2.5 px-3">Gratis (con opciones de pago)</td>
+            <td class="py-2.5 px-3">No se pueden actualizar ni ver las hojas online hasta que vuelva.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- VENTAJAS E INCONVENIENTES -->
+  <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-3">
+      <h2 class="text-lg font-bold text-slate-900">3 ventajas para TXIRBIL</h2>
+      <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700">
+        <li><strong>Acceso desde cualquier equipo:</strong> consultar información o avanzar trabajo desde distintos puestos con internet.</li>
+        <li><strong>Respaldo y control de versiones:</strong> menor riesgo de perder archivos por fallo de un ordenador local.</li>
+        <li><strong>Sin mantener servidores propios:</strong> ahorra administración de hardware para publicar y usar herramientas.</li>
+      </ul>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-3">
+      <h2 class="text-lg font-bold text-slate-900">3 inconvenientes para TXIRBIL</h2>
+      <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700">
+        <li><strong>Dependencia de internet:</strong> un corte de red limita o impide trabajar con servicios en la nube.</li>
+        <li><strong>Dependencia de terceros:</strong> caídas del proveedor o cambios de planes/límites afectan al servicio.</li>
+        <li><strong>Seguridad y permisos:</strong> requiere proteger bien las cuentas y controlar quién accede a los datos.</li>
+      </ul>
+    </div>
+  </section>
+</main>
 
   <footer class="bg-slate-900 text-slate-400 text-xs text-center py-6">
     TXIRBIL Mecanizados S.L. · Empresa ficticia con fines educativos
