@@ -3,45 +3,454 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Partes · TXIRBIL Taller Conectado</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <title>TXIRBIL · Partes de trabajo en la nube</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Librería PapaParse para leer el CSV de Google Sheets -->
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <!-- Librería qrcodejs para generar el código QR del formulario -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <style>
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #zona-qr-imprimible,
+      #zona-qr-imprimible * {
+        visibility: visible;
+      }
+      #zona-qr-imprimible {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: 100%;
+        max-width: 540px;
+        height: fit-content;
+        border: 3px solid #0f172a;
+        padding: 2.5rem;
+        box-shadow: none;
+        text-align: center;
+      }
+      #zona-qr-imprimible img,
+      #zona-qr-imprimible canvas {
+        width: 320px !important;
+        height: 320px !important;
+        margin: 0 auto;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
 
-  <header class="bg-slate-900 text-white">
-    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
-      <a href="index.html" class="font-bold text-lg">
-        TXIRBIL <span class="text-amber-400">Taller Conectado</span>
+  <!-- CABECERA Y MENÚ -->
+  <header class="bg-slate-950 text-white border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2 font-extrabold tracking-wider text-lg">
+        <span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 text-sm">TXIRBIL</span>
+        <span class="text-slate-200 text-sm font-semibold hidden sm:inline">Taller Conectado</span>
       </a>
 
-      <button
-        type="button"
-        aria-label="Abrir o cerrar menú"
-        onclick="document.getElementById('menu-principal').classList.toggle('hidden')"
-        class="md:hidden border border-slate-600 rounded px-3 py-1.5 text-sm hover:bg-slate-800"
-      >
-        ☰ Menú
-      </button>
-
-      <nav id="menu-principal" class="hidden md:block w-full md:w-auto">
-        <ul class="flex flex-col md:flex-row md:items-center gap-2 md:gap-5 text-sm text-slate-200 pt-3 md:pt-0 border-t md:border-t-0 border-slate-800">
-          <li><a href="index.html" class="block py-1 hover:text-amber-400">Inicio</a></li>
-          <li><a href="nube.html" class="block py-1 hover:text-amber-400">La nube</a></li>
-          <li><a href="partes.html" class="block py-1 text-amber-400 font-semibold">Partes</a></li>
-          <li><a href="maquina-conectada.html" class="block py-1 hover:text-amber-400">Máquina conectada</a></li>
-          <li><a href="tecnologias.html" class="block py-1 hover:text-amber-400">Tecnologías</a></li>
-          <li><a href="propuesta.html" class="block py-1 hover:text-amber-400">Propuesta</a></li>
-        </ul>
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm font-medium">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">Inicio</a>
+        <a href="nube.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">La nube</a>
+        <a href="partes.html" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-bold">Partes</a>
+        <a href="maquina.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">Máquina conectada</a>
+        <a href="tecnologias.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">Tecnologías</a>
+        <a href="propuesta.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">Propuesta</a>
       </nav>
     </div>
   </header>
 
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-12">
-    <h1 class="text-3xl font-bold text-slate-900">Partes</h1>
+  <main class="max-w-6xl mx-auto w-full px-4 py-8 space-y-8 flex-1">
+
+    <!-- CABECERA DE PÁGINA + BOTÓN ACTUALIZAR -->
+    <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200 pb-5">
+      <div>
+        <p class="uppercase tracking-widest text-xs font-semibold text-amber-600">
+          Digitalización en planta · Sprint 2
+        </p>
+        <h1 class="text-2xl md:text-3xl font-bold text-slate-900 mt-1">
+          Partes de trabajo en la nube
+        </h1>
+        <p class="text-sm text-slate-600 mt-1">
+          Registro en tiempo real desde tablet o móvil mediante Google Forms y Google Sheets.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <span id="estado-actualizacion" class="text-xs text-slate-500">
+          Sincronizando...
+        </span>
+        <button
+          id="btn-actualizar"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-sm font-semibold shadow-sm transition"
+        >
+          <span>Actualizar</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- MENSAJE DE ERROR EN ESPAÑOL (OCULTO SI TODO VA BIEN) -->
+    <div
+      id="mensaje-error"
+      role="alert"
+      class="hidden bg-red-50 border border-red-300 text-red-900 rounded-xl p-4 text-sm space-y-1"
+    >
+      <p class="font-bold">No se han podido cargar los partes de trabajo desde Google Sheets.</p>
+      <p id="detalle-error" class="text-xs text-red-800">
+        Comprueba tu conexión a internet y verifica que la hoja esté publicada en formato CSV (<code>output=csv</code>).
+      </p>
+    </div>
+
+    <!-- BLOQUE SUPERIOR: QR IMPRIMIBLE + 4 TARJETAS DE TOTALES -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+      <!-- TARJETA QR PARA MÁQUINA -->
+      <div
+        id="zona-qr-imprimible"
+        class="lg:col-span-4 bg-white border border-slate-200 rounded-xl p-6 shadow-sm flex flex-col items-center justify-between text-center gap-4"
+      >
+        <div class="space-y-1">
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-slate-900 text-amber-400">
+            TXIRBIL · Acceso rápido
+          </span>
+          <h2 class="text-lg font-bold text-slate-900">Parte digital de máquina</h2>
+        </div>
+
+        <div id="contenedor-qr" class="p-3 bg-white border border-slate-200 rounded-xl shadow-inner"></div>
+
+        <div class="space-y-2">
+          <p class="text-base font-bold text-slate-900">
+            Escanea para rellenar tu parte
+          </p>
+          <p class="text-xs text-slate-500">
+            Colocar junto al panel de control de cada máquina del taller.
+          </p>
+        </div>
+
+        <div class="no-print flex flex-wrap items-center justify-center gap-2 pt-2 border-t border-slate-100 w-full">
+          <button
+            type="button"
+            onclick="window.print()"
+            class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition"
+          >
+            Imprimir QR grande
+          </button>
+          <a
+            href="https://docs.google.com/forms/d/e/1FAIpQLScJDKRZXoLR6kofcjcq2p49LIrr1kts_SpI7R6ZAS0v7cqV0g/viewform?usp=header"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3.5 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition"
+          >
+            Abrir formulario
+          </a>
+        </div>
+      </div>
+
+      <!-- 4 TARJETAS DE TOTALES -->
+      <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <article class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex flex-col justify-between">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Piezas buenas</p>
+          <p id="total-buenas" class="text-3xl font-extrabold text-emerald-700 mt-2">--</p>
+          <p class="text-xs text-slate-500 mt-2">Producción conforme acumulada en hoja</p>
+        </article>
+
+        <article class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex flex-col justify-between">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Piezas defectuosas</p>
+          <p id="total-defectuosas" class="text-3xl font-extrabold text-rose-700 mt-2">--</p>
+          <p class="text-xs text-slate-500 mt-2">Unidades rechazadas o fuera de cota</p>
+        </article>
+
+        <article class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex flex-col justify-between">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">% defectuosas</p>
+          <p id="porcentaje-defectuosas" class="text-3xl font-extrabold text-slate-900 mt-2">--</p>
+          <p class="text-xs text-slate-500 mt-2">Sobre el total de piezas fabricadas</p>
+        </article>
+
+        <article class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex flex-col justify-between">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Incidencias</p>
+          <p id="total-incidencias" class="text-3xl font-extrabold text-amber-600 mt-2">--</p>
+          <p class="text-xs text-slate-500 mt-2">Partes registrados con incidencia («Sí»)</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TABLA CON LOS ÚLTIMOS 20 PARTES -->
+    <section class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Últimos 20 partes registrados</h2>
+          <p class="text-xs text-slate-500">
+            Ordenados del más reciente al más antiguo. Las filas con incidencia aparecen resaltadas en naranja.
+          </p>
+        </div>
+        <span id="contador-registros" class="text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 text-slate-700 w-fit">
+          0 partes cargados
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 bg-slate-100 text-slate-800">
+              <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Marca temporal</th>
+              <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Operario</th>
+              <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Turno</th>
+              <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Máquina</th>
+              <th class="py-2.5 px-3 font-semibold">Pieza</th>
+              <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">Buenas</th>
+              <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">Defect.</th>
+              <th class="py-2.5 px-3 font-semibold text-center whitespace-nowrap">Incidencia</th>
+              <th class="py-2.5 px-3 font-semibold">Descripción de la incidencia</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-partes-body" class="divide-y divide-slate-100 text-slate-700">
+            <tr>
+              <td colspan="9" class="py-6 text-center text-slate-500">
+                Cargando partes desde Google Sheets...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
   </main>
 
-  <footer class="bg-slate-900 text-slate-400 text-xs text-center py-6">
-    TXIRBIL Mecanizados S.L. · Empresa ficticia con fines educativos
+  <footer class="bg-slate-950 text-slate-400 text-xs py-5 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>TXIRBIL Mecanizado de Precisión · Proyecto Taller Conectado</p>
+      <p>Datos sincronizados en la nube con Google Forms &amp; Google Sheets</p>
+    </div>
   </footer>
+
+  <script>
+    (function () {
+      const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScJDKRZXoLR6kofcjcq2p49LIrr1kts_SpI7R6ZAS0v7cqV0g/viewform?usp=header';
+      // Enlace publicado de Google Sheets convertido a salida CSV (output=csv)
+      const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQj6A8o8rJ5bZn8VNU--3Dca0OGlKEOcKSaAw_XfVp4m5Dw40NEYrOaWowUvrVoQZyDSa-X8aSc1M9P/pub?gid=706577732&single=true&output=csv';
+
+      // 1. Generar el código QR al cargar la página
+      const contenedorQr = document.getElementById('contenedor-qr');
+      if (contenedorQr && typeof QRCode !== 'undefined') {
+        new QRCode(contenedorQr, {
+          text: FORM_URL,
+          width: 190,
+          height: 190,
+          colorDark: '#0f172a',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
+
+      // Utilidades para leer columnas sin depender de tildes o espacios extra
+      function normalizarClave(texto) {
+        return String(texto || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .trim();
+      }
+
+      function obtenerCampo(fila, palabrasClave) {
+        const entradas = Object.entries(fila);
+        for (const [clave, valor] of entradas) {
+          const k = normalizarClave(clave);
+          if (palabrasClave.every((p) => k.includes(p))) {
+            return String(valor ?? '').trim();
+          }
+        }
+        return '';
+      }
+
+      function escaparHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function mostrarError(detalle) {
+        const cajaError = document.getElementById('mensaje-error');
+        const textoDetalle = document.getElementById('detalle-error');
+        const estado = document.getElementById('estado-actualizacion');
+        if (cajaError) cajaError.classList.remove('hidden');
+        if (textoDetalle && detalle) textoDetalle.textContent = detalle;
+        if (estado) estado.textContent = 'Error al sincronizar';
+      }
+
+      function ocultarError() {
+        const cajaError = document.getElementById('mensaje-error');
+        if (cajaError) cajaError.classList.add('hidden');
+      }
+
+      function cargarPartes() {
+        const btnActualizar = document.getElementById('btn-actualizar');
+        const estado = document.getElementById('estado-actualizacion');
+        const tbody = document.getElementById('tabla-partes-body');
+
+        if (btnActualizar) {
+          btnActualizar.disabled = true;
+          btnActualizar.classList.add('opacity-60', 'cursor-wait');
+        }
+        if (estado) estado.textContent = 'Actualizando datos...';
+
+        // Añadimos parámetro de tiempo para evitar caché al pulsar «Actualizar»
+        const urlSinCache = `${SHEET_CSV_URL}&t=${Date.now()}`;
+
+        Papa.parse(urlSinCache, {
+          download: true,
+          header: true,
+          skipEmptyLines: true,
+          complete: function (resultados) {
+            if (btnActualizar) {
+              btnActualizar.disabled = false;
+              btnActualizar.classList.remove('opacity-60', 'cursor-wait');
+            }
+
+            const filasRaw = Array.isArray(resultados.data) ? resultados.data : [];
+
+            // Filtramos filas vacías o posibles cabeceras duplicadas
+            const partes = filasRaw
+              .map((fila) => {
+                const marca = obtenerCampo(fila, ['marca']) || obtenerCampo(fila, ['fecha']);
+                const operario = obtenerCampo(fila, ['operario']);
+                const turno = obtenerCampo(fila, ['turno']);
+                const maquina = obtenerCampo(fila, ['maquina']);
+                const pieza = obtenerCampo(fila, ['pieza']);
+                const buenasStr = obtenerCampo(fila, ['buenas']);
+                const defectuosasStr = obtenerCampo(fila, ['defectuosas']);
+                const incidenciaRaw = obtenerCampo(fila, ['incidencia']) || '';
+                const descripcion = obtenerCampo(fila, ['descripcion']);
+
+                // Si la columna de incidencia coincide con la descripción, buscamos la corta (Sí/No)
+                let incidencia = incidenciaRaw;
+                for (const [k, v] of Object.entries(fila)) {
+                  const kn = normalizarClave(k);
+                  if (kn.includes('incidencia') && !kn.includes('descripcion')) {
+                    incidencia = String(v ?? '').trim();
+                    break;
+                  }
+                }
+
+                return {
+                  marca,
+                  operario,
+                  turno,
+                  maquina,
+                  pieza,
+                  buenas: parseInt(buenasStr, 10),
+                  defectuosas: parseInt(defectuosasStr, 10),
+                  incidencia,
+                  descripcion
+                };
+              })
+              .filter(
+                (p) =>
+                  p.operario &&
+                  normalizarClave(p.operario) !== 'codigo de operario' &&
+                  !Number.isNaN(p.buenas)
+              );
+
+            if (partes.length === 0) {
+              mostrarError(
+                'No se encontraron filas válidas en el CSV. Asegúrate de que la hoja esté publicada como CSV («Valores separados por comas (.csv)») y tenga registros.'
+              );
+              if (tbody) {
+                tbody.innerHTML =
+                  '<tr><td colspan="9" class="py-6 text-center text-slate-500">Sin datos disponibles para mostrar.</td></tr>';
+              }
+              return;
+            }
+
+            ocultarError();
+
+            // Calcular totales sobre todos los partes registrados
+            let totalBuenas = 0;
+            let totalDefectuosas = 0;
+            let totalIncidencias = 0;
+
+            partes.forEach((p) => {
+              totalBuenas += Number.isFinite(p.buenas) ? p.buenas : 0;
+              totalDefectuosas += Number.isFinite(p.defectuosas) ? p.defectuosas : 0;
+              const incNorm = normalizarClave(p.incidencia);
+              if (incNorm === 'si' || incNorm === 'yes' || incNorm === 'true') {
+                totalIncidencias += 1;
+              }
+            });
+
+            const totalPiezas = totalBuenas + totalDefectuosas;
+            const pctDefectuosas =
+              totalPiezas > 0 ? ((totalDefectuosas / totalPiezas) * 100).toFixed(2) : '0.00';
+
+            document.getElementById('total-buenas').textContent = totalBuenas.toLocaleString('es-ES');
+            document.getElementById('total-defectuosas').textContent = totalDefectuosas.toLocaleString('es-ES');
+            document.getElementById('porcentaje-defectuosas').textContent = `${pctDefectuosas.replace('.', ',')} %`;
+            document.getElementById('total-incidencias').textContent = totalIncidencias.toLocaleString('es-ES');
+            document.getElementById('contador-registros').textContent = `${partes.length} partes totales`;
+
+            // Mostrar los 20 partes más recientes (las últimas filas de la hoja invertidas)
+            const ultimos20 = partes.slice(-20).reverse();
+
+            if (tbody) {
+              tbody.innerHTML = ultimos20
+                .map((p) => {
+                  const hayIncidencia = normalizarClave(p.incidencia) === 'si';
+                  const claseFila = hayIncidencia
+                    ? 'bg-orange-100/90 hover:bg-orange-100 text-orange-950 font-medium'
+                    : 'hover:bg-slate-50';
+                  const badgeIncidencia = hayIncidencia
+                    ? '<span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-orange-500 text-white">Sí</span>'
+                    : '<span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200 text-slate-700">No</span>';
+
+                  return `
+                    <tr class="${claseFila} transition-colors">
+                      <td class="py-2.5 px-3 whitespace-nowrap">${escaparHtml(p.marca)}</td>
+                      <td class="py-2.5 px-3 font-bold whitespace-nowrap">${escaparHtml(p.operario)}</td>
+                      <td class="py-2.5 px-3 whitespace-nowrap">${escaparHtml(p.turno)}</td>
+                      <td class="py-2.5 px-3 font-semibold whitespace-nowrap">${escaparHtml(p.maquina)}</td>
+                      <td class="py-2.5 px-3">${escaparHtml(p.pieza)}</td>
+                      <td class="py-2.5 px-3 text-right font-semibold tabular-nums">${p.buenas}</td>
+                      <td class="py-2.5 px-3 text-right font-semibold tabular-nums">${Number.isFinite(p.defectuosas) ? p.defectuosas : 0}</td>
+                      <td class="py-2.5 px-3 text-center whitespace-nowrap">${badgeIncidencia}</td>
+                      <td class="py-2.5 px-3">${escaparHtml(p.descripcion || '—')}</td>
+                    </tr>
+                  `;
+                })
+                .join('');
+            }
+
+            const ahora = new Date();
+            const horaFormateada = ahora.toLocaleTimeString('es-ES', {
+              hour: '2-digit',
+              minute: '2-digit',
+              second: '2-digit'
+            });
+            if (estado) estado.textContent = `Actualizado a las ${horaFormateada}`;
+          },
+          error: function () {
+            if (btnActualizar) {
+              btnActualizar.disabled = false;
+              btnActualizar.classList.remove('opacity-60', 'cursor-wait');
+            }
+            mostrarError(
+              'Error de red o permisos al descargar el archivo CSV desde Google Sheets. Verifica tu conexión y que el enlace publicado sea de tipo CSV.'
+            );
+          }
+        });
+      }
+
+      const btnActualizar = document.getElementById('btn-actualizar');
+      if (btnActualizar) {
+        btnActualizar.addEventListener('click', cargarPartes);
+      }
+
+      cargarPartes();
+    })();
+  </script>
 </body>
 </html>
